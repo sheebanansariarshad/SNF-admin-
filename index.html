@@ -1,0 +1,207 @@
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SnF Club 147 | Admin Panel</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600;700&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+    :root{--green:#0f100c;--green2:#174b36;--gold:#c9a35b;--cream:#f2ecdc;--text:#20251f;--muted:#788078;--border:#ded8c8;--panel:#171d18;--cloth:#0f6b45;--red:#a81c25}
+    *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--text);font-family:Karla,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+    .login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at top right,#31584a,transparent 40%),var(--green)}.login-card{width:100%;max-width:420px;padding:38px;background:#fff;border-radius:18px;box-shadow:0 25px 70px #0003}.monogram{width:75px;height:75px;display:grid;place-items:center;background:#0f100c;color:var(--gold);border:1px solid #c9a35b70;font:30px Fraunces;border-radius:50%;margin-bottom:22px}.eyebrow{font-size:10px;letter-spacing:2px;color:var(--gold);font-weight:700;margin:0 0 12px}h1,h2,h3{font-family:Fraunces,serif}.login-card h1{font-size:34px;margin:0 0 8px}.muted{color:var(--muted);font-size:14px;line-height:1.6}.field{display:grid;gap:7px;margin:15px 0}.field label{font-size:13px;font-weight:700}.field input,.field select,.field textarea{width:100%;padding:12px;border:1px solid var(--border);border-radius:7px;background:white;color:var(--text)}.primary,.secondary,.danger{border:0;border-radius:7px;padding:11px 15px;font-weight:700}.primary{background:var(--green);color:white}.primary:hover{background:var(--green2)}.secondary{background:#e9eee9;color:var(--green)}.danger{background:#f8e7e5;color:#a32f2f}.login-card .primary{width:100%;padding:14px;margin-top:12px}.error{color:#b83232;font-size:13px;margin-top:12px}.shell{display:flex;min-height:100vh}.sidebar{width:245px;flex-shrink:0;background:linear-gradient(160deg,#0f100c,#102d22 72%,#0b1b14);padding:25px 16px;display:flex;flex-direction:column;border-right:1px solid #c9a35b35}.brand{display:flex;align-items:center;gap:12px;color:white;margin-bottom:35px}.brand b{font-size:13px;letter-spacing:1px}.brand small{display:block;color:var(--gold);font-size:10px;letter-spacing:2px;margin-top:5px}.monogram.small{width:48px;height:48px;font-size:19px;margin:0}.sidebar nav{display:grid;gap:6px}.sidebar nav button,.logout{padding:12px;text-align:left;border:0;background:transparent;color:#d5e0d9;border-radius:7px}.sidebar nav button:hover,.sidebar nav button.active{background:#ffffff17;color:var(--gold)}.logout{margin-top:auto;border:1px solid #ffffff30}.main{flex:1;min-width:0;padding:30px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;padding-bottom:20px;border-bottom:1px solid var(--border)}.topbar h1{font-size:32px;margin:0}.user-chip{background:white;border:1px solid var(--border);padding:9px 13px;border-radius:30px;font-size:12px;overflow-wrap:anywhere}.section-heading{margin:28px 0 20px}.section-heading h2{font-size:27px;margin:0 0 7px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card,.panel{background:#fffdf7;border:1px solid var(--border);border-radius:11px;padding:20px;margin-bottom:16px;box-shadow:0 5px 18px #241b0b08}.stat p{font-size:13px;color:var(--muted);margin:0}.stat strong{display:block;font:30px Fraunces;margin-top:13px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}.toolbar input{max-width:280px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:11px 9px;border-bottom:1px solid var(--border);vertical-align:top}th{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.6px}td.actions{white-space:nowrap}.actions button{margin:2px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}.notice{padding:10px 13px;border-radius:7px;margin:12px 0;background:#e9eee9;color:var(--green)}.notice.bad{background:#f8e7e5;color:#a32f2f}.empty{padding:25px;text-align:center;color:var(--muted)}.tag{display:inline-block;padding:4px 8px;border-radius:20px;background:#edf1ed;font-size:11px}.image-thumb{width:62px;height:46px;object-fit:cover;border-radius:5px}footer{margin-top:35px;padding-top:15px;border-top:1px solid var(--border);color:var(--muted);font-size:12px}
+    @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.sidebar{width:210px}}@media(max-width:650px){.shell{display:block}.sidebar{width:100%}.sidebar nav{grid-template-columns:repeat(2,1fr)}.logout{margin-top:15px}.main{padding:18px}.topbar{align-items:flex-start;flex-direction:column}.grid,.form-grid{grid-template-columns:1fr}.login-card{padding:28px 22px}}
+    </style>
+    </head>
+    <body>
+    <div id="loginView" class="login-wrap"><form id="loginForm" class="login-card">
+    <div class="monogram">147</div><p class="eyebrow">SNF CLUB 147 · PRIVATE ACCESS</p><h1>Admin sign in</h1><p class="muted">Authorised administrators only.</p>
+    <div class="field"><label>Email address</label><input id="email" type="email" value="sheebanansari518@gmail.com" required autocomplete="username"></div>
+    <div class="field"><label>Password</label><input id="password" type="password" required autocomplete="current-password"></div>
+    <button class="primary" id="loginButton">Sign in securely</button><p id="loginError" class="error" role="alert"></p>
+    </form></div>
+    <div id="appView" class="shell hidden"><aside class="sidebar">
+    <div class="brand"><div class="monogram small">147</div><div><b>SNF CLUB 147</b><small>ADMINISTRATION</small></div></div>
+    <nav id="nav">
+    <button data-page="overview" class="active">Overview</button><button data-page="dailyEarnings">Daily Earnings</button><button data-page="monthlyEarnings">Monthly Earnings</button><button data-page="bookings">Bookings</button><button data-page="registrations">Tournament Registrations</button><button data-page="payments">Payment Verification</button><button data-page="gallery">Gallery</button><button data-page="rates">Table Rates</button><button data-page="offers">Offers</button><button data-page="content">Website Content</button><button data-page="admins">Administrators</button>
+    </nav><button id="logout" class="logout">Sign Out</button></aside>
+    <main class="main"><header class="topbar"><div><p class="eyebrow">SNF CLUB 147 / CONTROL CENTRE</p><h1 id="pageTitle">Overview</h1></div><span id="userEmail" class="user-chip"></span></header>
+    <div id="notice" aria-live="polite"></div><section id="page"></section><footer>SnF Club 147 · Private Administration</footer></main></div>
+    <script>
+    const SUPABASE_URL="https://yoykoruelfgocbjrehtk.supabase.co";
+    const SUPABASE_ANON_KEY="sb_publishable_A9JWsHpZUxKb0xSq713FkA_m4q8PSY6";
+    const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+    const $=s=>document.querySelector(s), page=$("#page");
+    let currentUser=null, currentSection="overview";
+    const titles={overview:"Overview",dailyEarnings:"Daily Earnings",monthlyEarnings:"Monthly Earnings",bookings:"Bookings",registrations:"Tournament Registrations",payments:"Payment Verification",gallery:"Gallery",rates:"Table Rates",offers:"Offers",content:"Website Content",admins:"Administrators"};
+    function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+    function say(message,bad=false){$("#notice").innerHTML=`<div class="notice ${bad?"bad":""}">${esc(message)}</div>`;setTimeout(()=>$("#notice").replaceChildren(),5000);}
+    async function adminCheck(){const {data,error}=await db.from("admin_users").select("user_id,role").eq("user_id",currentUser.id).maybeSingle();if(error||!data)throw new Error("This account is not listed in admin_users. Ask a super admin to add it.");return data;}
+    async function signIn(e){e.preventDefault();$("#loginError").textContent="";$("#loginButton").disabled=true;try{const {data,error}=await db.auth.signInWithPassword({email:$("#email").value.trim(),password:$("#password").value});if(error)throw error;currentUser=data.user;await adminCheck();showApp();}catch(err){await db.auth.signOut();$("#loginError").textContent=err.message;}finally{$("#loginButton").disabled=false;}}
+    function showApp(){$("#loginView").classList.add("hidden");$("#appView").classList.remove("hidden");$("#userEmail").textContent=currentUser.email||"Administrator";go("overview");}
+    async function logout(){await db.auth.signOut();currentUser=null;$("#appView").classList.add("hidden");$("#loginView").classList.remove("hidden");$("#loginForm").reset();}
+    function go(section){
+  currentSection = section;
+  $("#pageTitle").textContent = titles[section];
+
+  // querySelectorAll returns a collection, so forEach works here.
+  document.querySelectorAll("#nav button").forEach(button => {
+    button.classList.toggle("active", button.dataset.page === section);
+  });
+
+  render();
+}
+    $("#loginForm").addEventListener("submit",signIn);$("#logout").addEventListener("click",logout);$("#nav").addEventListener("click",e=>{const b=e.target.closest("[data-page]");if(b)go(b.dataset.page);});
+    async function rows(table,columns="*"){const orderBy=["bookings","gallery","admin_users","tournament_registrations"].includes(table)?"created_at":"updated_at";const {data,error}=await db.from(table).select(columns).order(orderBy,{ascending:false}).limit(500);if(error)throw error;return data||[];}
+    function sectionHead(desc,extra=""){return `<div class="section-heading"><p class="eyebrow">SNF CLUB 147</p><h2>${titles[currentSection]}</h2><p class="muted">${desc}</p></div>${extra}`;}
+    function tableHtml(headers,body){return `<div class="panel table-wrap"><table><thead><tr>${headers.map(h=>`<th>${h}</th>`).join("")}</tr></thead><tbody>${body||`<tr><td colspan="${headers.length}" class="empty">No entries found.</td></tr>`}</tbody></table></div>`;}
+    async function render(){page.innerHTML='<p class="muted">Loading live data…</p>';try{
+    if(currentSection==="overview")return await overview();
+    if(currentSection==="dailyEarnings")return await dailyEarnings();
+    if(currentSection==="monthlyEarnings")return await monthlyEarnings();
+    if(currentSection==="bookings")return await bookings();
+    if(currentSection==="registrations")return await registrations();
+    if(currentSection==="payments")return await payments();
+    if(currentSection==="gallery")return await gallery();
+    if(currentSection==="rates")return await rates();
+    if(currentSection==="offers")return await offers();
+    if(currentSection==="content")return await content();
+    if(currentSection==="admins")return await admins();
+    }catch(err){page.innerHTML=`<div class="panel notice bad">${esc(err.message)}</div>`;}}
+    async function overview(){
+      const [b,r,g]=await Promise.all([rows("bookings"),rows("tournament_registrations"),rows("gallery","id,active")]);
+      const pending=b.filter(x=>x.status==="pending").length+r.filter(x=>x.payment_status==="pending").length;
+      const earnings=makeEarningRecords(b,r);
+      const total=earnings.reduce((sum,x)=>sum+x.amount,0);
+      const week=weekEarningData(earnings);
+      const max=Math.max(...week.map(x=>x.amount),1);
+      const chart=`<div class="panel"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><h3 style="margin:0">This Week's Earnings</h3><strong style="color:var(--cloth)">₹${money(week.reduce((s,x)=>s+x.amount,0))}</strong></div><p class="muted">Monday to Sunday · Completed bookings and verified tournament payments</p><div style="height:190px;display:flex;align-items:end;gap:10px;padding:15px 4px 0;border-bottom:1px solid var(--border)">${week.map(x=>`<div style="flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:end;height:100%;gap:7px"><small style="font-size:10px;color:var(--muted);white-space:nowrap">₹${money(x.amount)}</small><div title="${x.day}: ₹${money(x.amount)}" style="width:100%;max-width:48px;height:${Math.max(3,x.amount/max*125)}px;background:linear-gradient(180deg,var(--gold),var(--cloth));border-radius:6px 6px 0 0"></div><small style="font-size:11px;font-weight:700">${x.day}</small></div>`).join("")}</div></div>`;
+      page.innerHTML=sectionHead("Live club performance and revenue summary.")+`<div class="grid">${[["Total bookings",b.length],["Tournament teams",r.length],["Pending reviews",pending],["Total earnings","₹"+money(total)]].map(x=>`<div class="card stat"><p>${x[0]}</p><strong>${x[1]}</strong></div>`).join("")}</div>${chart}<div class="panel"><h3>Database connection</h3><p class="muted">Signed in as ${esc(currentUser.email)}. Dashboard data is loaded directly from Supabase with Row Level Security applied.</p></div>`;
+    }
+    function money(v){return Number(v||0).toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2});}
+    function makeEarningRecords(bookingsData,registrationData){
+      const result=[];
+      bookingsData.filter(x=>["confirmed","completed"].includes(String(x.status||"").toLowerCase())).forEach(x=>{if(x.booking_date&&Number(x.estimated_total)>0)result.push({date:String(x.booking_date).slice(0,10),amount:Number(x.estimated_total),source:"Booking",detail:x.name||x.table_name||"Table booking"});});
+      registrationData.filter(x=>x.payment_status==="verified").forEach(x=>{const d=x.created_at||x.updated_at;if(d&&Number(x.entry_fee)>0)result.push({date:new Date(d).toLocaleDateString("en-CA"),amount:Number(x.entry_fee),source:"Tournament",detail:x.team_name||"Tournament entry"});});
+      return result;
+    }
+    function weekEarningData(records){
+      const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+      const monday=new Date(today);monday.setDate(today.getDate()-(today.getDay()+6)%7);
+      return ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map((day,i)=>{const d=new Date(monday);d.setDate(monday.getDate()+i);const key=[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");return {day,date:key,amount:records.filter(x=>x.date===key).reduce((s,x)=>s+x.amount,0)};});
+    }
+    async function earningData(){const [b,r]=await Promise.all([rows("bookings"),rows("tournament_registrations")]);return makeEarningRecords(b,r);}
+    async function dailyEarnings(){
+      const records=await earningData(),groups={};records.forEach(x=>{groups[x.date]??={date:x.date,amount:0,count:0};groups[x.date].amount+=x.amount;groups[x.date].count++;});
+      const list=Object.values(groups).sort((a,b)=>b.date.localeCompare(a.date));
+      page.innerHTML=sectionHead("Day-wise revenue from confirmed or completed table bookings and verified tournament entries.")+`<div class="grid"><div class="card stat"><p>All-time recorded earnings</p><strong>₹${money(records.reduce((s,x)=>s+x.amount,0))}</strong></div><div class="card stat"><p>Days with earnings</p><strong>${list.length}</strong></div></div>`+tableHtml(["Date","Transactions","Total earning"],list.map(x=>`<tr><td>${new Date(x.date+"T00:00:00").toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"})}</td><td>${x.count}</td><td><b>₹${money(x.amount)}</b></td></tr>`).join(""));
+    }
+    async function monthlyEarnings(){
+      const records=await earningData(),groups={};records.forEach(x=>{const key=x.date.slice(0,7);groups[key]??={month:key,amount:0,count:0};groups[key].amount+=x.amount;groups[key].count++;});
+      const list=Object.values(groups).sort((a,b)=>b.month.localeCompare(a.month));
+      page.innerHTML=sectionHead("Monthly revenue summary from confirmed or completed table bookings and verified tournament entries.")+`<div class="grid"><div class="card stat"><p>All-time recorded earnings</p><strong>₹${money(records.reduce((s,x)=>s+x.amount,0))}</strong></div><div class="card stat"><p>Months with earnings</p><strong>${list.length}</strong></div></div>`+tableHtml(["Month","Transactions","Total earning"],list.map(x=>`<tr><td>${new Date(x.month+"-01T00:00:00").toLocaleDateString("en-IN",{month:"long",year:"numeric"})}</td><td>${x.count}</td><td><b>₹${money(x.amount)}</b></td></tr>`).join(""));
+    }
+    async function bookings(){const data=await rows("bookings");page.innerHTML=sectionHead("Review and update customer table bookings.")+tableHtml(["Customer","Date / Time","Table","Game","Duration","Estimate","Status","Actions"],data.map(x=>`<tr><td>${esc(x.name)}<br><small>${esc(x.phone)}</small></td><td>${esc(x.booking_date)}<br>${esc(x.start_time)}</td><td>${esc(x.table_name)}</td><td>${esc(x.game)}</td><td>${x.duration_minutes} min</td><td>₹${Number(x.estimated_total).toFixed(2)}</td><td><select data-booking="${x.id}" class="status"><option ${x.status==="pending"?"selected":""}>pending</option><option ${x.status==="confirmed"?"selected":""}>confirmed</option><option ${x.status==="cancelled"?"selected":""}>cancelled</option><option ${x.status==="completed"?"selected":""}>completed</option></select></td><td><button class="danger" data-delete-booking="${x.id}">Delete</button></td></tr>`).join(""));page.querySelectorAll("[data-booking]").forEach(el => {
+  const booking = data.find(
+    x => String(x.id) === el.dataset.booking
+  );
+
+  el.addEventListener("change", async () => {
+    if (!booking) {
+      say("Could not find this booking. Please refresh the page.", true);
+      return;
+    }
+
+    const previousStatus = booking.status;
+    const newStatus = el.value;
+
+    if (newStatus === previousStatus) return;
+
+    const { error } = await db
+      .from("bookings")
+      .update({ status: newStatus })
+      .eq("id", booking.id);
+
+    if (error) {
+      el.value = previousStatus;
+      say(error.message, true);
+      return;
+    }
+
+    booking.status = newStatus;
+
+    if (
+      newStatus === "confirmed" &&
+      previousStatus !== "confirmed"
+    ) {
+      say("Booking confirmed. Sending SMS and WhatsApp...");
+
+      const { data: result, error: notifyError } =
+        await db.functions.invoke("booking-confirmation", {
+          body: { bookingId: booking.id }
+        });
+
+      if (notifyError) {
+        say(
+          "Booking confirmed, but notification failed: " +
+          notifyError.message,
+          true
+        );
+        return;
+      }
+
+      say(
+        "Booking confirmed. SMS: " +
+        result.sms.status +
+        " | WhatsApp: " +
+        result.whatsapp.status
+      );
+    } else {
+      say("Booking status updated.");
+    }
+  });
+});page.querySelectorAll("[data-delete-booking]").forEach(el=>el.onclick=async()=>{if(confirm("Delete this booking permanently?")){const {error}=await db.from("bookings").delete().eq("id",el.dataset.deleteBooking);if(error)say(error.message,true);else{say("Booking deleted.");bookings();}}});}
+    async function registrations(){const data=await rows("tournament_registrations");page.innerHTML=sectionHead("Tournament entries submitted by the public.")+tableHtml(["Team","Captain","Phone","Players","Entry fee","Payment status","Reference","Actions"],data.map(x=>`<tr><td>${esc(x.team_name)}</td><td>${esc(x.captain_name)}</td><td>${esc(x.phone)}</td><td>${esc(Array.isArray(x.players)?x.players.join(", "):x.players)}</td><td>₹${Number(x.entry_fee).toFixed(2)}</td><td>${esc(x.payment_status)}</td><td>${esc(x.payment_reference||"—")}</td><td><button class="danger" data-del-reg="${x.id}">Delete</button></td></tr>`).join(""));page.querySelectorAll("[data-del-reg]").forEach(b=>b.onclick=async()=>{if(confirm("Delete registration?")){const {error}=await db.from("tournament_registrations").delete().eq("id",b.dataset.delReg);if(error)say(error.message,true);else{say("Registration deleted.");registrations();}}});}
+    async function payments(){const data=await db.from("tournament_registrations").select("*").neq("payment_status","verified").order("created_at",{ascending:false});if(data.error)throw data.error;page.innerHTML=sectionHead("Verify submitted tournament payment details.")+tableHtml(["Team","Amount","UPI / Transaction reference","Proof URL","Status","Action"],data.data.map(x=>`<tr><td>${esc(x.team_name)}</td><td>₹${Number(x.entry_fee).toFixed(2)}</td><td>${esc(x.payment_reference||"—")}</td><td>${x.payment_proof_url?`<a href="${esc(x.payment_proof_url)}" target="_blank" rel="noopener">Open proof</a>`:"—"}</td><td>${esc(x.payment_status)}</td><td><button class="primary" data-verify="${x.id}">Mark verified</button> <button class="secondary" data-reject="${x.id}">Reject</button></td></tr>`).join(""));page.querySelectorAll("[data-verify]").forEach(b=>paymentUpdate(b.dataset.verify,"verified"));page.querySelectorAll("[data-reject]").forEach(b=>paymentUpdate(b.dataset.reject,"rejected"));}
+    function paymentUpdate(id,status){return async()=>{const {error}=await db.from("tournament_registrations").update({payment_status:status}).eq("id",id);if(error)say(error.message,true);else{say("Payment status updated.");payments();}};}
+    async function gallery(){const data=await rows("gallery");page.innerHTML=sectionHead("Upload images to the public snf-gallery bucket and manage visibility.",`<div class="panel"><form id="uploadForm" class="form-grid"><div class="field"><label>Image title</label><input name="title" required></div><div class="field"><label>Choose image</label><input name="image" type="file" accept="image/*" required></div><div><button class="primary">Upload image</button></div></form></div>`)+tableHtml(["Image","Title","Visibility","Actions"],data.map(x=>`<tr><td><img class="image-thumb" src="${esc(x.image_url)}" alt=""></td><td>${esc(x.title)}</td><td>${x.active?"Active":"Hidden"}</td><td><button class="secondary" data-toggle-gallery="${x.id}" data-active="${x.active}">${x.active?"Hide":"Show"}</button> <button class="danger" data-del-gallery="${x.id}">Delete</button></td></tr>`).join(""));$("#uploadForm").onsubmit=uploadImage;page.querySelectorAll("[data-toggle-gallery]").forEach(b=>b.onclick=async()=>{const {error}=await db.from("gallery").update({active:b.dataset.active!=="true"}).eq("id",b.dataset.toggleGallery);if(error)say(error.message,true);else{say("Gallery visibility updated.");gallery();}});page.querySelectorAll("[data-del-gallery]").forEach(b=>b.onclick=async()=>{if(confirm("Delete gallery item?")){const item=data.find(x=>x.id===b.dataset.delGallery);if(item.storage_path)await db.storage.from("snf-gallery").remove([item.storage_path]);const {error}=await db.from("gallery").delete().eq("id",item.id);if(error)say(error.message,true);else{say("Gallery item deleted.");gallery();}}});}
+    async function uploadImage(e){e.preventDefault();const f=new FormData(e.target),file=f.get("image");try{const path=`${Date.now()}-${file.name.replace(/[^a-zA-Z0-9._-]/g,"_")}`;const up=await db.storage.from("snf-gallery").upload(path,file,{upsert:false});if(up.error)throw up.error;const {data}=db.storage.from("snf-gallery").getPublicUrl(path);const ins=await db.from("gallery").insert({title:f.get("title"),image_url:data.publicUrl,storage_path:path,active:true});if(ins.error)throw ins.error;say("Image uploaded and saved.");gallery();}catch(err){say(err.message,true);}}
+    async function rates(){const data=await rows("table_rates");page.innerHTML=sectionHead("Edit table/game rates. Changes are saved immediately.")+tableHtml(["Table","Game","Rate (₹)","Billing minutes","Active","Save"],data.map(x=>`<tr><td>${esc(x.table_name)}</td><td>${esc(x.game)}</td><td><input type="number" min="0" step=".01" value="${x.rate}" data-rate="${x.id}" style="width:90px"></td><td><input type="number" min="1" value="${x.billing_minutes}" data-minutes="${x.id}" style="width:75px"></td><td><input type="checkbox" data-active-rate="${x.id}" ${x.active?"checked":""}></td><td><button class="primary" data-save-rate="${x.id}">Save</button></td></tr>`).join(""));page.querySelectorAll("[data-save-rate]").forEach(b=>b.onclick=async()=>{const id=b.dataset.saveRate;const rate=Number(page.querySelector(`[data-rate="${id}"]`).value),minutes=Number(page.querySelector(`[data-minutes="${id}"]`).value),active=page.querySelector(`[data-active-rate="${id}"]`).checked;const {error}=await db.from("table_rates").update({rate,billing_minutes:minutes,active,updated_at:new Date().toISOString()}).eq("id",id);if(error)say(error.message,true);else say("Rate saved.");});}
+    async function offers(){const data=await rows("offers");page.innerHTML=sectionHead("Create and manage promotional offers.",`<div class="panel"><form id="offerForm" class="form-grid"><div class="field"><label>Offer title</label><input name="title" required></div><div class="field"><label>Sort order</label><input name="sort_order" type="number" value="0"></div><div class="field"><label>Description</label><textarea name="description"></textarea></div><div class="field"><label><input name="active" type="checkbox" checked> Active</label></div><div><button class="primary">Add offer</button></div></form></div>`)+tableHtml(["Title","Description","Active","Actions"],data.map(x=>`<tr><td>${esc(x.title)}</td><td>${esc(x.description)}</td><td>${x.active?"Yes":"No"}</td><td><button class="secondary" data-offer="${x.id}" data-active="${x.active}">${x.active?"Deactivate":"Activate"}</button> <button class="danger" data-del-offer="${x.id}">Delete</button></td></tr>`).join(""));$("#offerForm").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);const {error}=await db.from("offers").insert({title:f.get("title"),description:f.get("description"),sort_order:Number(f.get("sort_order")),active:f.has("active")});if(error)say(error.message,true);else{say("Offer added.");offers();}};page.querySelectorAll("[data-offer]").forEach(b=>b.onclick=async()=>{const {error}=await db.from("offers").update({active:b.dataset.active!=="true"}).eq("id",b.dataset.offer);if(error)say(error.message,true);else offers();});page.querySelectorAll("[data-del-offer]").forEach(b=>b.onclick=async()=>{if(confirm("Delete offer?")){const {error}=await db.from("offers").delete().eq("id",b.dataset.delOffer);if(error)say(error.message,true);else offers();}});}
+    async function content(){const data=await rows("site_content");page.innerHTML=sectionHead("Edit public website text. Save each row to publish it.")+tableHtml(["Key","Website text","Action"],data.map(x=>`<tr><td><b>${esc(x.key)}</b></td><td><textarea data-content="${esc(x.key)}" rows="2" style="width:100%;min-width:220px">${esc(x.value)}</textarea></td><td><button class="primary" data-save-content="${esc(x.key)}">Save</button></td></tr>`).join(""));page.querySelectorAll("[data-save-content]").forEach(b=>b.onclick=async()=>{const key=b.dataset.saveContent,value=page.querySelector(`[data-content="${CSS.escape(key)}"]`).value;const {error}=await db.from("site_content").update({value,updated_at:new Date().toISOString()}).eq("key",key);if(error)say(error.message,true);else say("Website content saved.");});}
+    async function admins(){const data=await rows("admin_users");const isSuper=await adminCheck();page.innerHTML=sectionHead("Only super admins can add, change or remove administrator access.",`<div class="panel"><p class="muted">Create the user's account first in Supabase Authentication → Users. Then add that user's exact UUID and email here.</p>${isSuper.role==="super_admin"?`<form id="adminForm" class="form-grid"><div class="field"><label>Auth user UUID</label><input name="user_id" required></div><div class="field"><label>Email</label><input name="email" type="email" required></div><div class="field"><label>Role</label><select name="role"><option value="admin">Admin</option><option value="super_admin">Super admin</option></select></div><div><button class="primary">Add administrator</button></div></form>`:"<p class='muted'>Your account is an admin, not a super admin.</p>"}</div>`)+tableHtml(["Email","Role","Created","Action"],data.map(x=>`<tr><td>${esc(x.email)}</td><td>${esc(x.role)}</td><td>${new Date(x.created_at).toLocaleString()}</td><td>${isSuper.role==="super_admin"&&x.user_id!==currentUser.id?`<button class="danger" data-remove-admin="${x.user_id}">Remove</button>`:"—"}</td></tr>`).join(""));if($("#adminForm"))$("#adminForm").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target);const {error}=await db.from("admin_users").insert({user_id:f.get("user_id").trim(),email:f.get("email").trim(),role:f.get("role")});if(error)say(error.message,true);else{say("Administrator added.");admins();}};page.querySelectorAll("[data-remove-admin]").forEach(b=>b.onclick=async()=>{if(confirm("Remove this administrator?")){const {error}=await db.from("admin_users").delete().eq("user_id",b.dataset.removeAdmin);if(error)say(error.message,true);else admins();}});}
+   async function checkSession(){
+  try {
+    const { data, error } = await db.auth.getSession();
+
+    if (error) throw error;
+
+    if (!data.session) {
+      $("#loginView").classList.remove("hidden");
+      $("#appView").classList.add("hidden");
+      return;
+    }
+
+    currentUser = data.session.user;
+
+    await adminCheck();
+
+    showApp();
+
+  } catch (error) {
+    console.error("SNF Session Error:", error);
+
+    await db.auth.signOut();
+
+    currentUser = null;
+
+    $("#appView").classList.add("hidden");
+    $("#loginView").classList.remove("hidden");
+
+    $("#loginError").textContent = error.message;
+  }
+}
+
+checkSession();
+    </script>
+    </body></html>
